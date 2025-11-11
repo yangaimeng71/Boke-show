@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>播客剧本展示平台 - 三大场景</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 60px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* 动态背景粒子 */
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 20s infinite;
+        }
+        
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 30%; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 50%; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 70%; animation-delay: 6s; }
+        .particle:nth-child(5) { left: 90%; animation-delay: 8s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            50% { transform: translateY(-10vh) scale(1); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        .hero-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 56px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+        }
+        
+
+        
+        .hero-description {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 35px;
+            margin-bottom: 50px;
+        }
+        
+        .scene-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out both;
+        }
+        
+        .scene-card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+        
+        .scene-card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+        
+        .scene-card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+        
+        .scene-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            transition: height 0.3s ease;
+        }
+        
+        .scene-card.character::before {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .scene-card.book::before {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .scene-card.children::before {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .scene-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        }
+        
+        .scene-card:hover::before {
+            height: 100%;
+            opacity: 0.05;
+        }
+        
+        .scene-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .scene-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .scene-card.character .scene-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .scene-card.book .scene-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .scene-card.children .scene-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .scene-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #2c3e50;
+        }
+        
+        .scene-description {
+            font-size: 15px;
+            color: #7f8c8d;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .scene-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .tag {
+            background: #f5f5f5;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .scene-card.character .tag {
+            background: #eee6f7;
+            color: #764ba2;
+        }
+        
+        .scene-card.book .tag {
+            background: #eee6f7;
+            color: #764ba2;
+        }
+        
+        .scene-card.children .tag {
+            background: #eee6f7;
+            color: #764ba2;
+        }
+        
+        .view-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border: 2px solid;
+        }
+        
+        .scene-card.character .view-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .scene-card.book .view-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .scene-card.children .view-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .scene-card:hover .view-button {
+            transform: translateX(5px);
+        }
+        
+
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            animation: fadeIn 2s ease-out 1s both;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 38px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .scenes-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+
+        }
+    </style>
+</head>
+<body>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    
+    <div class="container">
+        <div class="hero">
+            <h1 class="hero-title">亮点场景播客示例</h1>
+            <p class="hero-description">
+                展示讲人物、讲书、儿童故事三种播客场景的剧本及端到端效果
+            </p>
+        </div>
+        
+        <div class="scenes-grid">
+            <a href="character.html" class="scene-card character">
+                <span class="scene-icon">📖</span>
+                <div class="scene-badge">讲人物场景</div>
+                <h2 class="scene-title">雷军：永不言弃的创业传奇</h2>
+                <p class="scene-description">
+                    单人口播逐字稿，采用口语化短句，叙事与分析相结合，
+                    展现信息准确、自然讲述的人物传记剧本特征
+                </p>
+                <div class="scene-tags">
+                    <span class="tag">单人口播</span>
+                    <span class="tag">口语化短句</span>
+                    <span class="tag">叙事+分析</span>
+                    <span class="tag">信息准确</span>
+                    <span class="tag">自然讲述感</span>
+                </div>
+                <div class="view-button">
+                    查看效果
+                    <span>→</span>
+                </div>
+            </a>
+            
+            <a href="book.html" class="scene-card book">
+                <span class="scene-icon">📚</span>
+                <div class="scene-badge">讲书场景</div>
+                <h2 class="scene-title">武松打虎</h2>
+                <p class="scene-description">
+                    完整叙事流设计，强调画面感细节与沉浸式体验，
+                    通俗改写原著内容，展现讲书剧本的故事性与感染力
+                </p>
+                <div class="scene-tags">
+                    <span class="tag">连续叙事流</span>
+                    <span class="tag">强画面感</span>
+                    <span class="tag">沉浸式体验</span>
+                    <span class="tag">基于原著</span>
+                    <span class="tag">通俗改写</span>
+                </div>
+                <div class="view-button">
+                    查看效果
+                    <span>→</span>
+                </div>
+            </a>
+            
+            <a href="children.html" class="scene-card children">
+                <span class="scene-icon">🌟</span>
+                <div class="scene-badge">儿童故事场景</div>
+                <h2 class="scene-title">小兔子的月球梦</h2>
+                <p class="scene-description">
+                    旁白叙述为主，使用短句节奏和具象化词汇，
+                    适合3-8岁儿童，传递温暖积极的情绪与简单易懂的故事
+                </p>
+                <div class="scene-tags">
+                    <span class="tag">旁白为主</span>
+                    <span class="tag">温暖积极</span>
+                    <span class="tag">短句节奏</span>
+                    <span class="tag">口语化</span>
+                    <span class="tag">具象化词汇</span>
+                </div>
+                <div class="view-button">
+                    查看效果
+                    <span>→</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 播客剧本展示平台 | 专业呈现三大播客场景的语言特征</p>
+            <p style="margin-top: 10px; opacity: 0.7;">适用于播客创作、述职展示、剧本规范学习</p>
+        </div>
+    </div>
+</body>
+</html>

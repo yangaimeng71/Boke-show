@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童故事场景 - 小兔子的月球梦</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        .scene-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.95);
+            color: #764ba2;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+        }
+        
+        .age-tag {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+        
+        .features {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+        
+        .feature-tag {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .feature-icon {
+            font-size: 16px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        .audio-player-container {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .audio-player-container audio {
+            width: 100%;
+            height: 50px;
+            outline: none;
+        }
+        
+        .script-container {
+            columns: 2;
+            column-gap: 50px;
+        }
+        
+        .script-content {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 15px;
+            line-height: 1.9;
+            color: #2c3e50;
+            text-align: justify;
+        }
+        
+        .script-content p {
+            margin-bottom: 16px;
+            text-indent: 2em;
+            break-inside: avoid;
+        }
+        
+        .nav-footer {
+            text-align: center;
+            margin-top: 20px;
+            animation: fadeIn 1.2s ease-out 0.8s both;
+        }
+        
+        .nav-link {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.95);
+            color: #764ba2;
+            padding: 10px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 1200px) {
+            .content-card {
+                columns: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 28px;
+            }
+            
+            .content-card {
+                padding: 30px 25px;
+                columns: 1;
+            }
+            
+            .script-content {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="scene-badge">🌟 儿童故事场景</div>
+            <h1 class="title">小兔子的月球梦</h1>
+            <p class="subtitle">旁白叙述 · 温暖治愈 · 简单易懂<span class="age-tag">3-8岁</span></p>
+        </div>
+        
+        <div class="features">
+            <div class="feature-tag">
+                <span class="feature-icon">🎙️</span>
+                <span>旁白为主</span>
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">💖</span>
+                <span>温暖积极</span>
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">📏</span>
+                <span>短句节奏</span>
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">🗣️</span>
+                <span>口语化</span>
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">🎨</span>
+                <span>具象化词汇</span>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="audio-player-container">
+                <audio id="audioPlayer" controls>
+                    <source src="https://page.gensparksite.com/get_upload_url/da3042ed1dd93b05a8f3ef0f1554099482079644f48c5d5bc691d776932f234e/default/fbe26b44-5915-4195-bcd8-93f551ac4c3c" type="audio/wav">
+                    您的浏览器不支持音频播放。
+                </audio>
+            </div>
+            <div class="script-container">
+                <div class="script-content">
+                <p>森林里住着一只小兔子，它叫月亮，因为它的毛像月亮一样白。月亮每天早上都会蹦蹦跳跳地去吃早餐，然后和妈妈一起去花园里玩。</p>
+
+                <p>有一天晚上，月亮躺在床上，看着窗外的月亮，它突然说："妈妈，我好想去月亮上玩一玩啊！"妈妈笑着说："月亮那么远，我们怎么去呢？"月亮歪着头想了想，然后说："我可以搭一个彩虹桥！"</p>
+
+                <p>说完，它就从床底下拿出一个彩虹色的毯子，铺在地上。"一二三，搭桥！"月亮喊道。彩虹桥一下子就搭好了，亮晶晶的，像一条通往天空的路。</p>
+
+                <p>月亮小心翼翼地爬上彩虹桥，它的心跳得可快了！越往上走，星星就越亮，空气也变得甜甜的。</p>
+
+                <p>终于，月亮到了月亮上！它看到好多好多小兔子，它们的耳朵都像弯弯的月亮。"欢迎你，小月亮！"一只小兔子蹦过来，它叫露珠。</p>
+
+                <p>露珠带着月亮参观月亮上的花园，那里开满了会发光的花，还有会唱歌的小溪。它们一起在月亮上跳啊跳，玩得可开心了！</p>
+
+                <p>月亮玩累了，就躺在一片软软的云朵上，看着天上的地球，它觉得地球上的家也特别特别美。</p>
+
+                <p>天快亮了，彩虹桥开始慢慢变暗。月亮依依不舍地跟露珠说再见，然后坐上彩虹桥，回家了。</p>
+
+                <p>回到床上，月亮抱着妈妈，说："今天我去了月亮上，还交到了新朋友呢！"妈妈亲亲月亮的脸，说:"我的小月亮，你今天真棒！"</p>
+
+                <p>月亮在梦里，还在和露珠一起玩呢，它睡得可香了。</p>
+
+                <p>小朋友们，晚安啦！做个好梦吧！</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="nav-footer">
+            <a href="index.html" class="nav-link">← 返回首页</a>
+        </div>
+    </div>
+</body>
+</html>

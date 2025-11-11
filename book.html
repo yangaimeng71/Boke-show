@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>讲书场景 - 武松打虎</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        .scene-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.95);
+            color: #764ba2;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+        }
+        
+        .features {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+        
+        .feature-tag {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .feature-icon {
+            font-size: 16px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out 0.5s both;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .audio-player-container {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .audio-player-container audio {
+            width: 100%;
+            height: 50px;
+            outline: none;
+        }
+        
+        .script-container {
+            columns: 2;
+            column-gap: 50px;
+        }
+        
+        .script-content {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 15px;
+            line-height: 1.9;
+            color: #2c3e50;
+            text-align: justify;
+        }
+        
+        .script-content p {
+            margin-bottom: 16px;
+            text-indent: 2em;
+            break-inside: avoid;
+        }
+        
+        .nav-footer {
+            text-align: center;
+            margin-top: 20px;
+            animation: fadeIn 1.2s ease-out 0.8s both;
+        }
+        
+        .nav-link {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.95);
+            color: #764ba2;
+            padding: 10px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 1200px) {
+            .content-card {
+                columns: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 28px;
+            }
+            
+            .content-card {
+                padding: 30px 25px;
+                columns: 1;
+            }
+            
+            .script-content {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="scene-badge">📚 讲书场景</div>
+            <h1 class="title">武松打虎</h1>
+            <p class="subtitle">完整叙事流 · 画面感细节 · 沉浸式讲述</p>
+        </div>
+        
+        <div class="features">
+            <div class="feature-tag">
+                <span class="feature-icon">🎬</span>
+                <span>连续叙事流</span>
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">🖼️</span>
+                <span>强画面感</span>
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">🎭</span>
+                <span>沉浸式体验</span>
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">📖</span>
+                <span>基于原著</span>
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">🗣️</span>
+                <span>通俗改写</span>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="audio-player-container">
+                <audio id="audioPlayer" controls>
+                    <source src="https://page.gensparksite.com/get_upload_url/da3042ed1dd93b05a8f3ef0f1554099482079644f48c5d5bc691d776932f234e/default/fc41641c-b67f-4b65-9b3b-2e2add16159e" type="audio/wav">
+                    您的浏览器不支持音频播放。
+                </audio>
+            </div>
+            <div class="script-container">
+                <div class="script-content">
+                <p>各位听众朋友们，大家好！今天咱们要聊一个，呃，可以说是家喻户晓、妇孺皆知的故事，它就是《水浒传》里的经典片段，武松打虎。哎，说起武松，大家脑子里是不是立马就浮现出那个画面了？一个壮汉，赤手空拳，和一只猛虎搏斗，那场面，想想都觉得惊心动魄！</p>
+
+                <p>但其实，这个故事的开始，可没那么惊险，甚至有点……嗯，有点"固执"？咱们先从武松回家探望哥哥武大郎说起。这武松呢，在江湖上闯荡了一圈，回到清河县，路过景阳冈附近的一家酒馆。这酒馆老板啊，有个规矩，叫"三碗不过冈"。意思就是，喝了三碗酒，就别想着过景阳冈了。为啥呢？因为冈上有老虎，经常出来伤人。</p>
+
+                <p>结果呢，咱们的武松大哥，他偏不信这个邪！这酒啊，一喝就停不下来，连喝了十八碗！店主再三劝阻，说冈上真的有虎，劝他住一晚再走。武松呢，直接就撂下狠话："你这是想赚我的住宿费吧？我偏要走！"哎，这股子劲儿，真是挡都挡不住！</p>
+
+                <p>他踉踉跄跄地上了景阳冈，心里还美滋滋地想着，我武松何等英雄，岂会被一只老虎吓倒？结果呢，刚走到半山腰，就看到一棵树上写着告示，上面赫然写着"近因景阳冈猛虎伤人，但有过往客商，应结伙成队过冈，请勿自误。"武松一看，心里嘀咕："哎呀，果然是酒家写来吓人的，为的就是让我住店！"他这会儿啊，是半信半疑，但又觉得不能退缩。</p>
+
+                <p>太阳快落山的时候，他找了个大青石，仰面躺下，刚要入睡，突然就听到一阵狂风呼啸……没错，就是这时候，那只吊睛白额的猛虎，呼啸着朝武松扑了过来！武松一个侧身，躲到了老虎背后。老虎一纵身，他又闪开了。这老虎也急了，大吼一声，用尾巴向武松打来，武松又一个跳开，然后趁着老虎转身的瞬间，举起他那根哨棒，运足了力气，朝虎头猛打下去！</p>
+
+                <p>只听"咔嚓"一声，哨棒打在了树枝上，断成了两截！哎呀，这第一回合，哨棒就报销了！</p>
+
+                <p>老虎兽性大发，又向武松扑过来。武松一看，哨棒没了，这可怎么办？他索性扔掉半截棒子，顺势骑在了老虎背上！这才是真正的高潮！武松左手揪住老虎头上的皮，右手猛击虎头，没多久，那只老虎就打得眼、嘴、鼻、耳到处流血，趴在地上动弹不得了。</p>
+
+                <p>但武松这个人啊，他心思缜密，他怕老虎装死！你想想，一只老虎，满身是血地趴在地上，你敢保证它没气了吗？所以啊，武松举着半截哨棒，又对着老虎一阵猛打，直到确定那老虎确实是没气了，他才住手。</p>
+
+                <p>从此以后，武松的威名啊，真是大震天下，传遍了四面八方。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="nav-footer">
+            <a href="index.html" class="nav-link">← 返回首页</a>
+        </div>
+    </div>
+</body>
+</html>

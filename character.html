@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>讲人物场景 - 雷军：永不言弃的创业传奇</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        .scene-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.95);
+            color: #764ba2;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+        }
+        
+        .features {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+        
+        .feature-tag {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .feature-icon {
+            font-size: 18px;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        .audio-player-container {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .audio-player-container audio {
+            width: 100%;
+            height: 50px;
+            outline: none;
+        }
+        
+        .audio-player-container audio::-webkit-media-controls-panel {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .script-container {
+            columns: 2;
+            column-gap: 50px;
+        }
+        
+        .script-content {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 15px;
+            line-height: 1.9;
+            color: #2c3e50;
+            text-align: justify;
+        }
+        
+        .script-content p {
+            margin-bottom: 16px;
+            text-indent: 2em;
+            break-inside: avoid;
+        }
+        
+        .speaker {
+            display: none;
+        }
+        
+        .highlight-box {
+            display: none;
+        }
+        
+        .analysis-section {
+            display: none;
+        }
+        
+        .analysis-title {
+            display: none;
+        }
+        
+        .analysis-list {
+            display: none;
+        }
+        
+        .analysis-list li {
+            display: none;
+        }
+        
+        .analysis-list li:before {
+            display: none;
+        }
+        
+        .nav-footer {
+            text-align: center;
+            margin-top: 40px;
+            animation: fadeIn 1.2s ease-out 0.8s both;
+        }
+        
+        .nav-link {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.95);
+            color: #764ba2;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 32px;
+            }
+            
+            .content-card {
+                padding: 30px 25px;
+            }
+            
+            .script-content {
+                font-size: 16px;
+                line-height: 2;
+            }
+            
+            .features {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="scene-badge">📖 讲人物场景</div>
+            <h1 class="title">雷军：永不言弃的创业传奇</h1>
+            <p class="subtitle">单人口播 · 口语化表达 · 叙事与分析结合</p>
+        </div>
+        
+        <div class="features">
+            <div class="feature-tag">
+                <span class="feature-icon">🎙️</span>
+                <span>单人口播逐字稿</span>
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">💬</span>
+                <span>口语化短句</span>
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">📊</span>
+                <span>叙事+分析</span>
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">✅</span>
+                <span>信息准确可查证</span>
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">🎭</span>
+                <span>自然讲述感</span>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="audio-player-container">
+                <audio id="audioPlayer" controls>
+                    <source src="https://page.gensparksite.com/get_upload_url/da3042ed1dd93b05a8f3ef0f1554099482079644f48c5d5bc691d776932f234e/default/9d2bb9dc-afd5-49e8-ba72-e6e4273d8ef1" type="audio/wav">
+                    您的浏览器不支持音频播放。
+                </audio>
+            </div>
+            <div class="script-container">
+                <div class="script-content">
+                <span class="speaker">speaker1</span>
+                
+                <p>在中国企业家里，雷军一直是一个很特别的存在。有人说，他是互联网时代的"创业教父"，也有人说，他是把"小米"带到全球舞台的"拼命三郎"。他的故事，不是那种一帆风顺的传奇，而是一段不断起落、不断重启的创业历程。今天，就让我们从头开始，讲一讲雷军这一生的关键节点。</p>
+
+                <p>雷军出生在1969年，湖北仙桃的一个普通家庭。父亲是老师，母亲在公社里工作。那个年代，家境算不上富裕，但父母给了他最重要的一样东西，学习的机会。小时候的雷军，安静、内向，却对书本特别痴迷。后来，他在回忆里提到过一本书，叫《硅谷之火》。那本书里写着乔布斯、比尔·盖茨这些年轻人如何在车库里创业，改变世界。书里的那句话，"要做就做世界第一流的公司"，像种子一样埋在了他的心里。</p>
+
+                <div class="highlight-box">
+                    💡 口语化特征：使用"像种子一样埋在了他的心里"这样的生动比喻，将抽象的影响具象化，符合口播讲述的自然感。
+                </div>
+
+                <p>1987年，雷军考上了武汉大学计算机系。当时的他年仅18岁。大学四年，他几乎把所有精力都投在了编程上。别人去踢球，他去写代码；别人出去玩，他窝在机房里调试程序。大一结束，他就提前修完了所有必修课，后面的三年，他专心研究计算机语言，甚至写过一本编程教材。很多同学说，他那时候的目标就已经非常明确，要做技术，要做一家真正的公司。</p>
+
+                <p>毕业后，雷军被分配到北京航天部研究所工作。但真正改变他命运的，是1991年，他在中关村偶然接触到金山软件的WPS。当时，WPS要配合"汉卡"才能正常使用，而汉卡又特别贵。雷军一琢磨，干脆自己去破解，然后移植到普通电脑上，还做了增强和完善。这一下，就引起了金山WPS研发者求伯君的注意，诚意邀请他加入金山。</p>
+
+                <div class="highlight-box">
+                    💡 短句特征：运用"雷军一琢磨，干脆自己去破解"这种短促有力的表达，制造停顿点和语气变化。
+                </div>
+
+                <p>1992年，雷军正式加盟金山，成了第6号员工。在金山，他主导过一个叫"盘古组件"的大项目，投入了2000万，目标是做一套能替代微软Office的办公软件。听起来很宏伟，但结果却很惨烈，只卖了两千套，金山差点因此垮掉。那段时间，金山的销售额骤降，员工大量流失，工资都发不出来。雷军当时也挺崩溃的，甚至想过开酒吧散心。但在朋友的挽留下，他决定先休息半年。这半年里，他泡在BBS上，还结识了马化腾、丁磊这些后来的互联网大佬。</p>
+
+                <p>1996年，他回归金山，但摆在金山面前的路，已经非常艰难了。雷军和求伯君商量后，决定放弃"盘古"，转而做微软不做的，打"边缘战场"。他们瞄准了游戏、杀毒、词霸这些周边产品，用这些盈利来反哺WPS的开发。这一招，真是绝了！金山影霸、金山词霸、《剑侠情缘》这些产品，不仅解决了生存危机，还让金山重新焕发了生机。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="nav-footer">
+            <a href="index.html" class="nav-link">← 返回首页</a>
+        </div>
+    </div>
+</body>
+</html>
